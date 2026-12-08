@@ -165,7 +165,7 @@ export async function auditUnsubscribe({ url }) {
     // pinned to "manual" so a public URL cannot 30x-bounce internal.
     const res = await fetchGuarded(parsed.href, {
       method: "GET",
-      headers: { "User-Agent": "Orbit-UnsubAudit/1.0 (+https://yourorbit.team)" },
+      headers: { "User-Agent": "Orbit-UnsubAudit/1.0 (+https://github.com/justinwilliames/orbit-mcp)" },
       signal: controller.signal,
     });
     clearTimeout(timer);

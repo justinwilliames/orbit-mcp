@@ -2,9 +2,9 @@
 
 **A lifecycle marketer for Claude and Codex.** It checks every email in a real browser before you send it — the first thing it ever caught was its own brand colour, too faint to read — and turns the emails you already send into a design system.
 
-**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no hosted server. Install it from a clone with Node 20+ ([steps](#install)). Your ESP and API keys stay on your machine and go only to the platforms you connect.
+**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no Orbit server. Download it from [GitHub Releases](https://github.com/justinwilliames/orbit-mcp/releases/latest), double-click, done. Your ESP and API keys stay on your machine and go only to the platforms you connect.
 
-Orbit MCP is the free, open source server. **[Orbit](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)** is the paid desktop app, a command centre for your AI agents. You don't need it to use Orbit MCP.
+This repository is the whole project. There is no website: GitHub is the front door. Releases are on the [Releases page](https://github.com/justinwilliames/orbit-mcp/releases), the practitioner guides are in [docs/guides](docs/guides/README.md), and ideas and bugs go in [Issues](https://github.com/justinwilliames/orbit-mcp/issues).
 
 Orbit MCP gives Claude a senior lifecycle operator's playbook: 86 skills and 147 tools spanning email and MJML, render QA, segmentation maths, deliverability, brand voice, Figma import, Notion export, diagram generation, and the sending layer itself — Braze, Stripo, Klaviyo, Iterable and the rest. Ask Claude a lifecycle question and it answers like someone who has shipped the program, not like someone who has read about it.
 
@@ -68,7 +68,7 @@ Roughly two-thirds of the tool surface needs nothing at all — no Braze account
 - **Lifecycle reporting from your own numbers** — step performance, a step against its own history, variants, trends, channel mix and a local HTML report. Supply rows directly, or pull them with your own ESP key. Reads only; reports and snapshots stay in your output folder. Method and per-metric matrix: [docs/LIFECYCLE-REPORTING.md](docs/LIFECYCLE-REPORTING.md).
   - **Partial:** Braze Canvas, Customer.io, Mailchimp, Iterable and Salesforce Marketing Cloud. Braze Canvas reads several email step fields that the public docs do not list. Iterable matches metric names that are not documented. Salesforce returns journey entries and goal counts only, with no sends, opens or clicks.
   - **Unverified:** Salesforce and Iterable throughout, and those Braze Canvas step fields. Tests use synthetic responses; no adapter has been run against a live account.
-- **A 196,000-word practitioner library, offline.** 99 long-form practitioner guides ship inside the extension as MCP resources — welcome series, dunning, win-back, deliverability, Liquid, segmentation, experiment design. Claude reads and cites them directly, with no network call and nothing to log into. Ask it to "read Orbit's guide on dunning" and it has the whole thing. A ten-course reading path indexes them by level; the courses themselves are slugs and links, so the lessons open on the site.
+- **A 196,000-word practitioner library, offline.** 99 long-form practitioner guides ship inside the extension as MCP resources — welcome series, dunning, win-back, deliverability, Liquid, segmentation, experiment design. Claude reads and cites them directly, with no network call and nothing to log into. Ask it to "read Orbit's guide on dunning" and it has the whole thing. A set of ten reading paths groups them by level. The same guides are plain markdown in [docs/guides](docs/guides/README.md).
 
 ## What needs a credential
 
@@ -84,9 +84,30 @@ Orbit degrades cleanly and tells you what's missing when a tool needs a credenti
 
 ## Install
 
-There is no packaged release yet, so Orbit installs from a clone. You need Git and Node 20+.
+Download the packages from [GitHub Releases](https://github.com/justinwilliames/orbit-mcp/releases/latest). Platform credentials (Braze, Stripo, Figma, Klaviyo and the rest) are optional and stay on your machine. After any install, ask **Check my Orbit setup.**
 
-<!-- RELEASE: when a GitHub Release exists, add the download steps here and drop the line above. -->
+### Claude Desktop
+
+1. Download **`orbit-lifecycle-marketing-system-for-claude.mcpb`** from the [latest release](https://github.com/justinwilliames/orbit-mcp/releases/latest).
+2. Double-click the file and approve the Orbit extension in Claude Desktop.
+3. Optional: open **Settings → Extensions → Orbit** and add credentials for the platforms you use.
+4. Ask Claude: **Check my Orbit setup.**
+
+Installing a newer `.mcpb` replaces the older version in place; no uninstall is needed.
+
+### Codex
+
+1. Download **`orbit-lifecycle-marketing-system-for-codex.zip`** from the [latest release](https://github.com/justinwilliames/orbit-mcp/releases/latest).
+2. Extract the ZIP.
+3. On macOS or Linux, open Terminal in the extracted folder and run `bash install.sh`. On Windows, open PowerShell there and run `.\install.ps1`.
+4. Restart the ChatGPT desktop app, then open a new Codex task.
+5. Ask Codex: **Check my Orbit setup.**
+
+The installer puts the plugin in `~/plugins/orbit` and registers it in your personal Codex marketplace. Optional platform credentials go in `~/.orbit/config.json` as `ORBIT_*` keys.
+
+### From source
+
+You need Git and Node 20+.
 
 ```bash
 git clone https://github.com/justinwilliames/orbit-mcp.git
@@ -94,11 +115,7 @@ cd orbit-mcp
 npm ci
 ```
 
-Platform credentials — Braze, Stripo, Figma, Klaviyo and the rest — are optional and stay local to your machine. After any install, ask **Check my Orbit setup.**
-
-### Claude Code
-
-From the `orbit-mcp` folder:
+**Claude Code.** From the `orbit-mcp` folder:
 
 ```bash
 claude mcp add --scope user orbit -- node "$PWD/server/index.js"
@@ -106,32 +123,22 @@ claude mcp add --scope user orbit -- node "$PWD/server/index.js"
 
 Start a new session. To update, run `git pull && npm ci`.
 
-### Claude Desktop
-
-Quickest route: add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), with the full path to your clone, then restart Claude Desktop.
+**Claude Desktop, from the clone.** Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), with the full path to your clone, then restart Claude Desktop.
 
 ```json
 { "mcpServers": { "orbit": { "command": "node", "args": ["/full/path/to/orbit-mcp/server/index.js"] } } }
 ```
 
-Or build the extension and double-click the file it makes. The build runs the whole test suite, so allow about ten minutes:
+**Build the packages yourself.** The build runs the whole test suite, so allow about ten minutes:
 
 ```bash
 npm run pack        # makes orbit-lifecycle-marketing-system-for-claude.mcpb
-```
-
-### Codex
-
-```bash
 npm run pack:codex  # makes the installer in .codex-build; also runs the test suite
-bash .codex-build/install.sh        # Windows: .\.codex-build\install.ps1
 ```
 
-Restart the ChatGPT desktop app and open a new Codex task. The installer puts the plugin in `~/plugins/orbit` and registers it in your personal Codex marketplace. Optional platform credentials go in `~/.orbit/config.json` as `ORBIT_*` keys.
+## Guides
 
-## The companion app
-
-Orbit MCP runs fully inside Claude and Codex. **[Orbit](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)** is the paid desktop app. The practitioner guides bundled here are also published on the site, at [yourorbit.team/guides](https://yourorbit.team/guides?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp).
+The practitioner guides are markdown files in [docs/guides](docs/guides/README.md), with an index by category and reading path. Orbit also bundles them inside the extension so Claude can read them offline.
 
 ## What Orbit sends home
 
@@ -156,4 +163,4 @@ that trace line. Orbit runs locally against accounts nobody else can see,
 so those four things are the difference between a fix and a guessing game.
 More detail in [docs/SETUP.md](docs/SETUP.md#when-something-is-actually-broken).
 
-Anything else: [yourorbit.team](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp).
+Feature ideas, questions and anything else: [open an issue](https://github.com/justinwilliames/orbit-mcp/issues).

@@ -27,7 +27,7 @@ export async function checkEmailAuth({ domain, dkimSelectors = [], resolveTxt } 
     return {
       status: "needs_inputs",
       missing: ["domain"],
-      message: "Provide the root domain (e.g. yourorbit.team, not www.yourorbit.team).",
+      message: "Provide the root domain (e.g. example.com, not www.example.com).",
     };
   }
 
@@ -51,7 +51,7 @@ export async function checkEmailAuth({ domain, dkimSelectors = [], resolveTxt } 
       domain: root,
       message: `${root} does not exist in DNS (${apex.error} at the apex), so its SPF, DMARC and DKIM were not measured. A domain with no zone has nothing to grade — this is not a finding about its email authentication.`,
       recommendation:
-        "Check the spelling, and pass the root domain rather than a hostname (yourorbit.team, not www.yourorbit.team or an MX host).",
+        "Check the spelling, and pass the root domain rather than a hostname (example.com, not www.example.com or an MX host).",
     });
   }
 

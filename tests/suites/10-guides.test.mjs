@@ -6,8 +6,8 @@
  *   - orbit://guides/by-category/{cat}    JSON list scoped to a category
  *   - orbit://guides/{slug}               markdown for each individual guide
  *
- * The export is bundled at mcpb build time via scripts/fetch-guides.mjs
- * from get.yourorbit.team/api/guides/export. This suite reads the
+ * The export is a static snapshot bundled with the extension.
+ * (the same guides live in docs/guides). This suite reads the
  * bundled data/guides-export.json and asserts that every guide in the
  * snapshot appears as a listable, readable MCP resource.
  *

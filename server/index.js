@@ -1001,9 +1001,9 @@ function registerResources() {
 
   // Long-form guide library — 80+ markdown guides exposed as
   // orbit://guides/{slug}, plus an index and per-category lists.
-  // Loaded from data/guides-export.json which is refreshed at mcpb
-  // build time from yourorbit.team/api/guides/export. No-ops
-  // cleanly if the export isn't present.
+  // Loaded from the bundled data/guides-export.json (the same guides
+  // live as markdown in docs/guides/). No-ops cleanly if the export
+  // isn't present.
   const guidesStatus = registerGuideResources(server, { ResourceTemplate });
   if (guidesStatus.registered) {
     process.stderr.write(
@@ -1015,8 +1015,7 @@ function registerResources() {
   // library, exposed as orbit://courses/{slug} + an index resource.
   // Lets Claude recommend the right course URL when a user asks for
   // training on a topic, rather than only answering the question
-  // directly. Loaded from data/courses-export.json, refreshed at
-  // build time from yourorbit.team/api/courses/export.
+  // directly. Loaded from the bundled data/courses-export.json.
   const coursesStatus = registerCourseResources(server);
   const widgetsStatus = registerOrbitWidgets(server);
   if (coursesStatus.registered) {
@@ -4361,8 +4360,8 @@ function registerTools() {
   );
 
   // ─────────────────────────────────────────────────────────────
-  // PURE-FUNCTION CALCULATORS — mirror the web apps at
-  // yourorbit.team/apps so the same logic is available in-chat.
+  // PURE-FUNCTION CALCULATORS — port the free web-app logic
+  // so the same rules are available in-chat.
   // All seven are synchronous, deterministic, no external calls.
   // ─────────────────────────────────────────────────────────────
 
@@ -5612,7 +5611,7 @@ function registerTools() {
       description:
         "Resolve real DNS records for a domain and return a verdict on SPF, DMARC, and DKIM selectors. Flags common deliverability issues — multiple SPF records, too many lookups, p=none DMARC, empty DKIM keys. Pass dkim_selectors if you know your ESP's selector; otherwise Orbit checks common defaults. Draws it in a widget as the SPF record's position against RFC 7208's 10-lookup budget and the DMARC policy on the none/quarantine/reject ladder, with the literal TXT strings underneath for whoever owns the DNS zone.",
       inputSchema: {
-        domain: z.string().min(1).describe("Root domain — e.g. yourorbit.team (not www.)."),
+        domain: z.string().min(1).describe("Root domain — e.g. example.com (not www.)."),
         dkim_selectors_json: z.string().optional().describe("Optional JSON array of DKIM selector names to probe, in addition to the common defaults.")
       },
       _meta: widgetMeta(AUTH_PANEL_URI)

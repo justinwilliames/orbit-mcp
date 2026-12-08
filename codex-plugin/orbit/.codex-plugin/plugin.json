@@ -4,9 +4,9 @@
   "description": "Lifecycle marketing tools and production-tested workflows for Codex.",
   "author": {
     "name": "JSTN Consulting Pty Ltd",
-    "url": "https://yourorbit.team"
+    "url": "https://github.com/justinwilliames/orbit-mcp"
   },
-  "homepage": "https://yourorbit.team",
+  "homepage": "https://github.com/justinwilliames/orbit-mcp",
   "repository": "https://github.com/justinwilliames/orbit-mcp",
   "license": "MIT",
   "keywords": ["lifecycle-marketing", "email", "crm", "codex", "mcp"],
@@ -19,9 +19,9 @@
     "developerName": "JSTN Consulting Pty Ltd",
     "category": "Productivity",
     "capabilities": ["Read", "Write", "Interactive"],
-    "websiteURL": "https://yourorbit.team",
+    "websiteURL": "https://github.com/justinwilliames/orbit-mcp",
     "privacyPolicyURL": "https://github.com/justinwilliames/orbit-mcp/blob/main/PRIVACY.md",
-    "termsOfServiceURL": "https://yourorbit.team/terms",
+    "termsOfServiceURL": "https://github.com/justinwilliames/orbit-mcp/blob/main/LICENSE",
     "defaultPrompt": [
       "Check my Orbit setup and tell me what is ready.",
       "Route this lifecycle task through the right Orbit workflow.",

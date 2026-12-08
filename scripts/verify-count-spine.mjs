@@ -332,40 +332,6 @@ if (LIVE) {
   }
 
   try {
-    const res = await fetch("https://yourorbit.team/", { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    const text = (await res.text()).replace(/<[^>]+>/g, " ");
-    const said = claims(text);
-    process.stdout.write(`  yourorbit.team      ${said.length ? said.join(" | ") : "(no count-shaped claim found)"}\n`);
-    // The comparator the description row has had all along and this one
-    // has not: until now the homepage's claims were parsed, joined into a
-    // string, printed, and never compared to anything — so `79 skills`
-    // printed under a truth of 86 and the run still exited 0.
-    const stated = skillCounts(text);
-    const wrong = stated.filter((n) => n !== COUNTS.skills);
-    if (stated.length === 0) {
-      process.stdout.write("  yourorbit.team      NO SKILL COUNT FOUND — the page states no size this script can read\n");
-      liveDrift.push("yourorbit.team states no skill count");
-    } else if (wrong.length > 0) {
-      process.stdout.write(
-        `  yourorbit.team      DRIFT — live: ${wrong.join(", ")} skills · this tree: ${COUNTS.skills} skills\n` +
-          "                      the site re-reads data/counts.json from the bucket after a release publishes.\n"
-      );
-      liveDrift.push(`yourorbit.team says ${wrong.join(", ")} skills, this tree holds ${COUNTS.skills}`);
-    } else {
-      process.stdout.write(`  yourorbit.team      matches this tree (${COUNTS.skills} skills)\n`);
-    }
-  } catch (err) {
-    process.stdout.write(`  yourorbit.team      unreachable (${err.message})\n`);
-    // Unreachable is not drift, but under --strict it is still a surface
-    // the weekly run failed to verify, and "could not look" scoring green
-    // is the same fail-open the table above just closed.
-    liveDrift.push(`yourorbit.team could not be read (${err.message})`);
-  }
-
-  try {
     const out = execFileSync("gh", ["repo", "view", "--json", "description"], {
       encoding: "utf8",
       timeout: 15000,

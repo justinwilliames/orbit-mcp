@@ -52,8 +52,7 @@ jobs:
       # Codex's plugin manifest, native routing skill and local installer.
       - run: npm run build:codex
 
-      # After the build because fetch-guides rewrites data/guides-export.json — the file COUNTS.guides reads.
-      # And with `git diff` because build-extension.js:46-50 repairs the runner's tree silently: bundle right, commit wrong.
+      # After the build, with `git diff`, because the build repairs the runner's tree silently: bundle right, commit wrong.
       - name: Verify the tree that ships
         run: |
           npm run verify:counts

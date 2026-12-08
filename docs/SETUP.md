@@ -1,12 +1,12 @@
 # Orbit Setup
 
-Orbit is free and open source. It runs locally in Claude Desktop, Codex and, optionally, Claude Code CLI. There is no packaged release yet: install from a clone, following [Install](../README.md#install).
+Orbit is free and open source. It runs locally in Claude Desktop, Codex and, optionally, Claude Code CLI. Claude Desktop and Codex have separate downloads on the [latest GitHub release](https://github.com/justinwilliames/orbit-mcp/releases/latest).
 
 ## Codex Setup
 
-1. Clone the repo and run `npm ci`.
-2. Run `npm run pack:codex`.
-3. Run `bash .codex-build/install.sh` (Windows: `.\.codex-build\install.ps1`).
+1. Download **`orbit-lifecycle-marketing-system-for-codex.zip`** from the [latest GitHub release](https://github.com/justinwilliames/orbit-mcp/releases/latest).
+2. Extract the ZIP.
+3. On macOS or Linux, open Terminal in the extracted folder and run `bash install.sh`. On Windows, open PowerShell there and run `.\install.ps1`.
 4. Restart the ChatGPT desktop app and open a new Codex task.
 5. Ask Codex: **Check my Orbit setup.**
 
@@ -14,7 +14,7 @@ The installer copies Orbit to `~/plugins/orbit`, adds it to the personal Codex m
 
 ## Core Setup (Claude Desktop)
 
-1. Build the `.mcpb` from a clone with `npm ci && npm run pack`, then double-click it to install it in Claude Desktop.
+1. Download the Orbit `.mcpb` from the [latest GitHub release](https://github.com/justinwilliames/orbit-mcp/releases/latest) and double-click it to install it in Claude Desktop.
 2. Open `Settings > Extensions`.
 3. Open the Orbit extension settings.
 4. Add credentials only if you plan to use the matching features:

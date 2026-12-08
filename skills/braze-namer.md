@@ -78,6 +78,3 @@ Based on selections, recommend appropriate Braze tags:
 - During Braze instance audits to standardise existing naming
 - When building message plans that need consistent asset naming across a program
 
-## Web Version
-
-This tool is also available as a free web app at [yourorbit.team/apps/namer](https://yourorbit.team/apps/namer).

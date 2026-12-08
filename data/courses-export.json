@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "siteBaseUrl": "https://yourorbit.team",
+  "siteBaseUrl": "https://github.com/justinwilliames/orbit-mcp",
   "generatedAt": "2026-09-30T04:47:40.786Z",
   "courses": [
     {
@@ -20,8 +20,7 @@
         "cadence-question"
       ],
       "guideCount": 7,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/lifecycle-fundamentals"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#lifecycle-foundations"
     },
     {
       "slug": "building-lifecycle-programs",
@@ -41,8 +40,7 @@
         "lifecycle-metrics-dashboard"
       ],
       "guideCount": 8,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/building-lifecycle-programs"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#programs-that-compound"
     },
     {
       "slug": "deliverability-and-optimisation",
@@ -62,8 +60,7 @@
         "reputation-recovery-playbook"
       ],
       "guideCount": 8,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/deliverability-and-optimisation"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#deliverability-mastery"
     },
     {
       "slug": "starting-a-program",
@@ -80,8 +77,7 @@
         "birthday-anniversary-emails"
       ],
       "guideCount": 5,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/starting-a-program"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#launch-your-first-program"
     },
     {
       "slug": "email-craft-that-converts",
@@ -99,8 +95,7 @@
         "personalisation-not-creepy"
       ],
       "guideCount": 6,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/email-craft-that-converts"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#the-email-craft-playbook"
     },
     {
       "slug": "winning-the-inbox",
@@ -119,8 +114,7 @@
         "gmail-tabs-promotions"
       ],
       "guideCount": 7,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/winning-the-inbox"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#winning-the-inbox"
     },
     {
       "slug": "ecommerce-lifecycle",
@@ -138,8 +132,7 @@
         "free-shipping-threshold"
       ],
       "guideCount": 6,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/ecommerce-lifecycle"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#ecommerce-retention"
     },
     {
       "slug": "saas-lifecycle",
@@ -157,8 +150,7 @@
         "lifecycle-for-startups"
       ],
       "guideCount": 6,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/saas-lifecycle"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#saas-activation--retention"
     },
     {
       "slug": "advanced-experimentation",
@@ -176,8 +168,7 @@
         "inbox-placement-testing"
       ],
       "guideCount": 6,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/advanced-experimentation"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#ab-testing-that-sticks"
     },
     {
       "slug": "ai-personalisation-at-scale",
@@ -196,8 +187,7 @@
         "ai-personalisation-measurement"
       ],
       "guideCount": 7,
-      "quizPool": 30,
-      "url": "https://yourorbit.team/courses/ai-personalisation-at-scale"
+      "url": "https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/README.md#ai-personalisation-at-scale"
     }
   ]
 }

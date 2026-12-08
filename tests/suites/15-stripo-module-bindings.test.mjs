@@ -18,7 +18,7 @@
  *   - All module HTML is sourced from tests/fixtures/stripo-module-bindings.json.
  *
  * Run: node --test tests/suites/15-stripo-module-bindings.test.mjs
- * (from the orbit-for-claude repo root, after npm install)
+ * (from the orbit-mcp repo root, after npm install)
  */
 
 import { test, describe, before, after } from "node:test";

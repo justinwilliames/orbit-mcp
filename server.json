@@ -4,11 +4,11 @@
   "title": "Orbit",
   "description": "Lifecycle marketing in Claude: Braze, email QA, deliverability, segmentation. Free, open source, local.",
   "version": "0.46.0",
-  "websiteUrl": "https://yourorbit.team",
+  "websiteUrl": "https://github.com/justinwilliames/orbit-mcp",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/justinwilliames/orbit-mcp/releases/download/v0.28.0/orbit-lifecycle-marketing-system-for-claude.mcpb",
+      "identifier": "https://github.com/justinwilliames/orbit-mcp/releases/download/v0.46.0/orbit-lifecycle-marketing-system-for-claude.mcpb",
       "fileSha256": "",
       "transport": {
         "type": "stdio"

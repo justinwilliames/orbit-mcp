@@ -15,7 +15,7 @@
  *
  *   1. SHAs. Every 7-hex token in RUN.md's BUILD rows and OUTCOMES section
  *      resolves to a real commit — `git cat-file -e <sha>^{commit}` — in
- *      orbit-for-claude OR get-orbit. A review spans two repos; a token
+ *      orbit-mcp OR get-orbit. A review spans two repos; a token
  *      resolving in either is present.
  *
  *   2. Carry-forward ids. Every F-row, G-row and D-decision named in

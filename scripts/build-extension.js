@@ -40,24 +40,8 @@ try {
   console.log("manifest.json annotations were stale and have been rewritten — commit the change.");
 }
 
-// Refresh the guide library export from get.yourorbit.team so the
-// bundled MCP resources reflect the latest published guides. The
-// fetch script is resilient — on failure it preserves whatever
-// snapshot is already in data/, so a transient network issue doesn't
-// block a build. Set ORBIT_GUIDES_SKIP=1 to force-skip.
-console.log("Refreshing guide library export...");
-execSync("node scripts/fetch-guides.mjs", { cwd: ROOT_DIR, stdio: "inherit" });
-
-// Refresh the courses export — same pattern, same resilience. Lets
-// Claude point users at the right course URL on the website when
-// they ask for training on a topic the courses cover.
-console.log("Refreshing courses export...");
-execSync("node scripts/fetch-courses.mjs", { cwd: ROOT_DIR, stdio: "inherit" });
-
 // Keep every stated inventory count matching the sources the bundle will
-// actually ship. This must run after the guide refresh: guide words are
-// measured from data/guides-export.json, so syncing first leaves README.md
-// describing the previous snapshot and makes the build's own test pass fail.
+// actually ship. Guide words are measured from data/guides-export.json.
 console.log("Syncing stated inventory counts...");
 try {
   execSync("node scripts/sync-counts.mjs", { cwd: ROOT_DIR, stdio: "inherit" });

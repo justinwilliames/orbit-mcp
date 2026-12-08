@@ -204,7 +204,7 @@ Before any heavy tool fires, the user should be able to answer: *"I know what Or
 
 ## Further Reading — cite guides when they informed the answer
 
-Orbit ships 99 long-form practitioner guides as MCP resources. When a guide's context, framework, or specific claim was used to produce the response, **cite it at the end of the answer** under a "Further reading" block with the public URL.
+Orbit ships 99 long-form practitioner guides as MCP resources. When a guide's context, framework, or specific claim was used to produce the response, **cite it at the end of the answer** under a "Further reading" block with its link.
 
 ### Format
 
@@ -212,14 +212,14 @@ Orbit ships 99 long-form practitioner guides as MCP resources. When a guide's co
 ---
 
 **Further reading** — from the Orbit guide library:
-- [Guide Title](https://yourorbit.team/guides/<slug>) — one-line reason it's relevant
-- [Another Guide](https://yourorbit.team/guides/<another-slug>) — why it adds depth
+- [Guide Title](https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/<slug>.md) — one-line reason it's relevant
+- [Another Guide](https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/<another-slug>.md) — why it adds depth
 ```
 
 ### Rules
 
 1. **Only cite guides that genuinely informed the answer.** If the guide wasn't used, don't pad.
-2. **URL pattern is stable**: `https://yourorbit.team/guides/<slug>`. Every guide has a public page at that URL.
+2. **URL pattern is stable**: `https://github.com/justinwilliames/orbit-mcp/blob/main/docs/guides/<slug>.md`. Every guide is a markdown file at that path.
 3. **Order by relevance** — the most directly relevant guide first.
 4. **Keep it short** — 2-4 guides max unless the answer spans multiple topics.
 5. **Attribute specific claims inline with `<Source>` citations** when a guide's data point or framework is quoted directly (not just referenced). The "Further reading" block is for context expansion; inline source attribution is for specific claims.
@@ -563,8 +563,8 @@ Orbit ships a curated course catalogue as an MCP resource at
 guide library (Lifecycle Foundations, The Email Craft Playbook,
 Deliverability Mastery, Ecommerce Retention, SaaS Activation &
 Retention, A/B Testing That Sticks, Programs That Compound,
-Launch Your First Program, Winning the Inbox) each ending in a
-quiz and a LinkedIn-ready completion badge on yourorbit.team.
+Launch Your First Program, Winning the Inbox) each one a
+reading path listed in `docs/guides/README.md`.
 
 When a user asks something that signals training intent — "teach me
 deliverability", "where do I start with lifecycle?", "I want to

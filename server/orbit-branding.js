@@ -14,10 +14,11 @@ const FONT_DIRNAME = "fonts";
 // re-typing them — the duplicate literal is what let them fork.
 export const ORBIT_ATTRIBUTION = "Made with Orbit AI";
 export const ORBIT_TAGLINE = "A free lifecycle marketer, built into Claude";
-const ORBIT_URL = "https://yourorbit.team";
-const ORBIT_LOGO_URL = "https://yourorbit.team/images/orbit-icon.png";
-const ORBIT_LOGO_DARK_URL = "https://yourorbit.team/images/orbit-icon-dark.png";
-const ORBIT_LOGO_WHITE_URL = "https://yourorbit.team/images/orbit-icon-white.png";
+// Orbit is free and open source and has no website of its own. GitHub is the
+// front door. Exports carry no remote image: a logo that loads from a URL
+// would call out every time someone opened the file, so the mark is bundled
+// (see BRANDING_ASSETS) and written next to the export instead.
+const ORBIT_URL = "https://github.com/justinwilliames/orbit-mcp";
 const ORBIT_ACCENT = "#6366F1";
 
 // Orbit theme colours (Black, White, Indigo)
@@ -27,7 +28,6 @@ export const ORBIT_THEME = {
   text: { primary: { light: "rgba(0,0,0,0.90)", dark: "rgba(255,255,255,0.93)" }, secondary: { light: "rgba(0,0,0,0.55)", dark: "rgba(255,255,255,0.60)" } },
   border: { light: "rgba(0,0,0,0.10)", dark: "rgba(255,255,255,0.10)" },
   url: ORBIT_URL,
-  logo: { default: ORBIT_LOGO_URL, dark: ORBIT_LOGO_DARK_URL, white: ORBIT_LOGO_WHITE_URL },
 };
 
 // The light entry used to point at icon-light.png, which was a byte-for-byte
@@ -253,24 +253,14 @@ export function buildOrbitMarkdownHeader({
   logoPath,
   contextLines = []
 }) {
-  // A markdown header renders on a background nobody here controls — a
-  // GitHub README in either theme, a Notion page, an editor preview. The
-  // default was the site's dark-INK mark, which measures 21:1 on white and
-  // 1.19:1 on the dark theme ground: invisible to every reader in dark mode.
-  //
-  // The two repos use "dark" oppositely, which is how this survived. In the
-  // extension, icon-dark.png is the variant FOR dark mode (light ink). On the
-  // website, orbit-icon-dark.png is dark INK, for light grounds. Same word,
-  // inverted meaning, one URL crossing between them.
-  //
-  // orbit-icon.png is the full tile — fully opaque, so it carries its own
-  // background and measures 19.79:1 on dark and 20.87:1 on light. It is the
-  // only one of the three that is legible either way, which is the only
-  // property this call site can actually rely on.
-  const logo = logoPath || ORBIT_LOGO_URL;
+  // A markdown header renders on a background nobody here controls. The
+  // image is shown only when the caller passes a local path (the bundled
+  // icon.png written beside the export). With no path there is no image at
+  // all, rather than a remote one.
+  const logo = logoPath || null;
   return [
-    `[![Orbit](${logo})](${ORBIT_URL})`,
-    "",
+    logo ? `[![Orbit](${logo})](${ORBIT_URL})` : null,
+    logo ? "" : null,
     `_${ORBIT_ATTRIBUTION}_ · [${ORBIT_URL}](${ORBIT_URL})`,
     subtitle ? `_${subtitle}_` : null,
     ...(contextLines.length > 0 ? ["", ...contextLines] : []),
@@ -336,7 +326,6 @@ export function getOrbitBrandingMeta() {
     attribution: ORBIT_ATTRIBUTION,
     tagline: ORBIT_TAGLINE,
     url: ORBIT_URL,
-    logo: ORBIT_LOGO_URL,
     accent: ORBIT_ACCENT
   };
 }

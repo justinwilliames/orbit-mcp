@@ -1,8 +1,8 @@
-# CLAUDE.md — orbit
+# CLAUDE.md — orbit-mcp
 
 ## What this repo is
 
-The **Orbit MCP extension** for Claude Desktop, packaged as a `.mcpb` bundle. Local-only stdio transport. Free and open source (MIT): no licence check, no telemetry, no server of its own. Distributed as GitHub Releases on this repo.
+The **Orbit MCP extension** for Claude Desktop, packaged as a `.mcpb` bundle. Local-only stdio transport. Free and open source (MIT): no licence check, no telemetry, no server of its own. Distributed as GitHub Releases on this repo. There is no website. GitHub is the front door: README, Releases, Issues and `docs/guides/`.
 
 Two surfaces in one extension:
 1. **Skill router** (`orbit.md`) — disambiguates the user's request and selects the right specialist protocol from `skills/`.
@@ -25,7 +25,7 @@ number, since it drifted twice and nothing here needs the precise figure.)
 | `server/lifecycle-diagrams.js` | SVG → PNG diagram rendering (~2,500 LoC). |
 | `server/input-limits.js` | Central per-field caps used by every Zod schema. Never bypass. |
 | `scripts/build-extension.js` | esbuild bundle into `.mcpb-build/`, ready for `mcpb pack`. |
-| `scripts/fetch-guides.mjs` / `fetch-courses.mjs` | Sync practitioner guide and course content from yourorbit.team. |
+| `data/guides-export.json`, `data/courses-export.json`, `docs/guides/` | The practitioner guides and reading paths, kept as static files. Edit the markdown in `docs/guides/` and `data/guides-export.json` together. |
 | `tests/` | Integration tests + fixtures. No unit coverage on calculators/validators yet. |
 | `evals/` | Skill-router evaluation harness. |
 
@@ -42,9 +42,10 @@ Manual dispatch only; nothing is published.
 
 Never add a licence check, telemetry, or any call to a server Orbit's author runs. Hosted features use the user's own credentials.
 
-## Voice & content rules (cross-repo, do not violate)
+## Voice & content rules
 
-- Keep user-visible strings plain and specific. `skills/anti-slop-editor.md` is the gate.
+- Any user-visible string follows `skills/anti-slop-editor.md`.
+- Customer-facing changes get a line in the GitHub Release notes. Filter to what a user cares about; strip CI and refactor noise.
 - Never have an LLM in CI write release notes or changelogs. Editorial content is written by Claude during the session that ships the change.
 
 ## Skill design conventions
@@ -59,6 +60,7 @@ Never add a licence check, telemetry, or any call to a server Orbit's author run
 2. Add the handler in the relevant `server/<domain>.js` (or create a new module if the domain is genuinely new — don't bolt onto a misaligned file).
 3. Register it in `server/index.js` (`registerTools()` block).
 4. Add a fixture under `tests/fixtures/` and an assertion in the matching `tests/suites/` file.
+5. If user-visible, mention it in the release notes.
 
 **Array/batch params — the stringified-array trap.** A param typed as a Zod union that includes a scalar string/object branch (e.g. `z.union([z.string(), z.array(...)])`) advertises "string" in the JSON Schema the MCP client sees, which licenses some clients to send an array/object argument JSON-*stringified* (`[1,2]` arrives as `"[1,2]"`). The string branch then accepts it and the downstream coercer chokes. Pure `z.array(...)` params don't have this problem — they're never stringified. So any coercer behind a string-shaped union must unwrap with `parseMaybeJson` (`server/utils.js`) before inspecting shape. See `coerceEmailIds` / `coerceTemplateMap`.
 

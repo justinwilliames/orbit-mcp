@@ -9,8 +9,8 @@ description: >
   send over N days", "stagger the blast", "warm-up program", "throttle the send",
   "how do I send to all users without hurting deliverability", or any request to size a
   safe daily send ceiling and build it in Braze with audience paths, random bucket
-  numbers, and delays. This skill carries BOTH the ramp MATHS (mirrors the Orbit IP
-  Warm-Up Planner at https://yourorbit.team/apps/ip-warmup) AND the HOW-TO-BUILD-IT in
+  numbers, and delays. This skill carries BOTH the ramp MATHS (is the same
+  as the Orbit IP warm-up calculator) AND the HOW-TO-BUILD-IT in
   Braze via Audience Paths + Random Bucket Numbers + Delays. For cold-IP / new-domain
   warming over weeks, cross-load the deliverability-management skill (the slow ramp
   lives there); this skill is the fast spread-a-warm-IP method plus the Braze build.

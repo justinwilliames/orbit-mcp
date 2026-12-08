@@ -1,11 +1,7 @@
 /**
  * Pure-function calculators for the Orbit web-app family, ported to
- * MCPB for feature parity with yourorbit.team/apps/*.
- *
- * Each function mirrors the corresponding lib/apps/*-logic.ts in
- * /tmp/get-orbit so the same rules fire in both surfaces. Keep in
- * sync when formulas or thresholds change — the web app's scenario
- * tests are the source of truth.
+ * MCPB. They run locally and call nothing. The golden values in
+ * tests/suites/21-calculator-golden-values.test.mjs are the source of truth.
  */
 
 import { analyseSlop } from "./slop-detector.js";

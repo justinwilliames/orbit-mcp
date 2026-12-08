@@ -8,7 +8,7 @@ description: >
   prose. Also trigger automatically as a final pass on any content-producing
   output from other skills (copy-framework, email-production-system,
   smart-header-builder, program-brief, notion-documentation-export, sources,
-  and related). Also power the AI slop detector web app exposed via the Orbit
+  and related). Also power the AI slop detector exposed via the Orbit
   MCP tool surface. This skill acts autonomously — it does not pause for
   editorial approval, does not list options for the operator to choose from,
   and does not ask whether content should be improved. It detects weak
@@ -22,7 +22,7 @@ description: >
 A protocol for producing and improving content that doesn't read as
 mass-produced AI writing. This skill is invoked autonomously during content
 generation and as a final pass on content-producing outputs from other
-skills. It is also the backing model for the AI slop detector web app.
+skills. It is also the backing model for the AI slop detector.
 
 **The default behaviour of this skill is to improve, not to discuss.** It
 does not ask permission. It does not present options. It makes strong
@@ -79,10 +79,9 @@ program-brief, and related skills defaults to sharper, more specific, less
 generic. The anti-slop pass runs as the final step of every content
 generation.
 
-### 6. SLOP DETECTOR WEB APP
+### 6. SLOP DETECTOR
 
-Powers the AI slop detector tool at /apps/slop-detector on the Orbit
-website. Receives pasted text, returns a structured analysis with:
+Powers the AI slop detector tool in Orbit. Receives pasted text, returns a structured analysis with:
 categorised issues, quality score, highlighted weak patterns, and an
 optional rewritten version.
 
@@ -359,8 +358,7 @@ sources, competitive-intel, etc.), this skill runs as a silent final
 pass on the content-producing step. No announcement — just cleaner
 output.
 
-When **the operator pastes content into the AI slop detector web app
-at /apps/slop-detector**, the app reads text, applies the detection
+When **the operator pastes content into the AI slop detector**, it reads text, applies the detection
 patterns listed above, and returns a structured analysis. Default mode
 is DIAGNOSE; REWRITE is exposed as an explicit action.
 

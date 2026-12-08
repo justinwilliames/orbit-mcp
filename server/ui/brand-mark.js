@@ -13,7 +13,7 @@
  * list changes. This mark is a few hundred bytes, scales to any size a
  * host asks for, and costs nothing to repeat.
  *
- * A data URI rather than an https://yourorbit.team URL because Orbit
+ * A data URI rather than a remote URL because Orbit
  * makes no network call it does not need to. An icon that only appears
  * when the user is online — and quietly reports each render to the
  * author's server — is not a trade worth making for a logo.

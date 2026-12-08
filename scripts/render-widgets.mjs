@@ -543,7 +543,7 @@ const LIVE_ARGS = {
       "{% if loyalty_tier == 'gold' %}Your VIP order is on its way{% else %}Your order is on its way{% endif %}"
     ),
   },
-  orbit_check_email_auth: { domain: "yourorbit.team" },
+  orbit_check_email_auth: { domain: "example.com" },
   orbit_list_growth_forecast: { current_list_size: 48000, monthly_acquisition: 3200, monthly_churn_pct: 2.4, months: 12 },
   orbit_parse_test_readout: {
     test_name: "Subject line — urgency vs clarity",

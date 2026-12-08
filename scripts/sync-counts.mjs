@@ -235,7 +235,7 @@ export const DESCRIPTION_FILE = "data/repo-description.txt";
 export const REPO_DESCRIPTION =
   `Lifecycle marketing in Claude — ${INVENTORY}: email render QA, deliverability, ` +
   `segmentation maths, MJML, and Braze, Iterable, Klaviyo, Mailchimp, Customer.io ` +
-  `and Salesforce Marketing Cloud. Free and open source (MIT), runs locally · yourorbit.team`;
+  `and Salesforce Marketing Cloud. Free and open source (MIT), runs locally.`;
 
 /**
  * Remove manifest.json's `skills` key. Returns the new text.

@@ -326,7 +326,7 @@ orbitDegradeWithoutHost();
     row.className = "o-made-with";
     row.innerHTML =
       '${ORBIT_MARK_INLINE.replace(/^<svg /, '<svg class="o-mark" aria-hidden="true" ')}' +
-      'Made with <a href="https://yourorbit.team" target="_blank" rel="noopener">Orbit AI</a>' +
+      'Made with <a href="https://github.com/justinwilliames/orbit-mcp" target="_blank" rel="noopener">Orbit AI</a>' +
       ' \\u2014 a free lifecycle marketer, built into Claude. By ' +
       '<a href="https://www.linkedin.com/in/justinwilliames" target="_blank" rel="noopener">Justin Williames</a>.';
     document.body.appendChild(row);
